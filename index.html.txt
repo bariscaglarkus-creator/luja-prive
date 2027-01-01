@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Luja Privé | Dijital Kart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0b0b;
+            --card-bg: #141414;
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --gold-border: rgba(212, 175, 55, 0.35);
+            --text-main: #f5f5f5;
+            --text-muted: #9e9e9e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12) 0%, transparent 60%);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            background: var(--card-bg);
+            border: 1px solid var(--gold-border);
+            border-radius: 24px;
+            padding: 36px 24px 28px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(212, 175, 55, 0.2);
+        }
+
+        .logo-box {
+            margin-bottom: 12px;
+        }
+
+        .brand-name {
+            font-family: 'Cinzel', serif;
+            font-size: 2.3rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa8220 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+            line-height: 1.1;
+        }
+
+        .brand-sub {
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            color: var(--gold);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 2px;
+            opacity: 0.9;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-bottom: 28px;
+            line-height: 1.4;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-border), transparent);
+            margin: 0 auto 26px;
+            width: 80%;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 16px;
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--gold-border);
+            border-radius: 16px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-btn:hover, .action-btn:active {
+            background: rgba(212, 175, 55, 0.12);
+            border-color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .icon-wrap {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.05));
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--gold);
+        }
+
+        .btn-text {
+            text-align: left;
+            flex: 1;
+        }
+
+        .btn-title {
+            display: block;
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .btn-desc {
+            display: block;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .arrow {
+            color: var(--gold);
+            opacity: 0.7;
+            font-size: 1.1rem;
+        }
+
+        .iban-box {
+            margin-top: 14px;
+            padding: 16px;
+            background: rgba(212, 175, 55, 0.06);
+            border: 1px dashed var(--gold-border);
+            border-radius: 16px;
+            text-align: left;
+        }
+
+        .iban-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .iban-label {
+            font-size: 0.78rem;
+            color: var(--gold);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .iban-owner {
+            font-size: 0.85rem;
+            color: var(--text-main);
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .iban-number {
+            font-family: monospace;
+            font-size: 0.88rem;
+            color: #e0e0e0;
+            letter-spacing: 0.5px;
+            word-break: break-all;
+            margin-bottom: 12px;
+        }
+
+        .copy-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #d4af37 0%, #b58d24 100%);
+            color: #0b0b0b;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .copy-btn:active {
+            transform: scale(0.97);
+        }
+
+        .footer {
+            margin-top: 26px;
+            font-size: 0.72rem;
+            color: #5a5a5a;
+            letter-spacing: 0.5px;
+        }
+
+        .footer span {
+            color: rgba(212, 175, 55, 0.7);
+        }
+
+        /* Toast Bildirimi */
+        #toast {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: #1e1e1e;
+            color: var(--gold-light);
+            border: 1px solid var(--gold);
+            padding: 12px 22px;
+            border-radius: 50px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1000;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        #toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- LOGO / BAŞLIK -->
+        <div class="logo-box">
+            <div class="brand-name">Luja</div>
+            <div class="brand-sub">Privé</div>
+        </div>
+        <p class="subtitle">Tek dokunuşla bizi takip edin, yorum bırakın<br>veya ödemenizi hızlıca tamamlayın.</p>
+
+        <div class="divider"></div>
+
+        <!-- BUTONLAR -->
+        <div class="btn-group">
+            <!-- 1. Instagram -->
+            <a id="instaLink" href="https://instagram.com/cigdemahmet_" target="_blank" class="action-btn">
+                <div class="icon-wrap">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </div>
+                <div class="btn-text">
+                    <span class="btn-title">Instagram'da Takip Et</span>
+                    <span class="btn-desc">@cigdemahmet_</span>
+                </div>
+                <span class="arrow">›</span>
+            </a>
+
+            <!-- 2. Google Yorum -->
+            <a id="googleLink" href="https://g.page/r/BURAYA_GOOGLE_YORUM_LINKI/review" target="_blank" class="action-btn">
+                <div class="icon-wrap">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                </div>
+                <div class="btn-text">
+                    <span class="btn-title">Google'da Yorum Bırak</span>
+                    <span class="btn-desc">Deneyiminizi 5 yıldızla değerlendirin</span>
+                </div>
+                <span class="arrow">›</span>
+            </a>
+        </div>
+
+        <!-- 3. IBAN Kopyalama Kutusu -->
+        <div class="iban-box">
+            <div class="iban-header">
+                <span class="iban-label">IBAN / Havale - EFT</span>
+            </div>
+            <div class="iban-owner" id="ibanOwner">Alıcı Adı Soyadı</div>
+            <div class="iban-number" id="ibanText">TR00 0000 0000 0000 0000 0000 00</div>
+            <button class="copy-btn" onclick="copyIban()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                IBAN'ı Kopyala
+            </button>
+        </div>
+
+        <div class="footer">
+            3'ü 1 Arada Akıllı Stand • <span>NFC Studio</span>
+        </div>
+    </div>
+
+    <!-- Bildirim -->
+    <div id="toast">✓ IBAN başarıyla kopyalandı!</div>
+
+    <script>
+        function copyIban() {
+            // Boşluksuz kopyalaması için boşlukları temizliyoruz (banka uygulamaları için daha rahat)
+            const rawIban = document.getElementById('ibanText').innerText.replace(/\s+/g, '');
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(rawIban).then(() => {
+                    showToast();
+                }).catch(() => {
+                    fallbackCopy(rawIban);
+                });
+            } else {
+                fallbackCopy(rawIban);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast();
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+    </script>
+
+</body>
+</html>
